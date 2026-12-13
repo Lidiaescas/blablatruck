@@ -1,3 +1,5 @@
+//son archivos para hacer tests automáticos
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from './prisma.service';
 

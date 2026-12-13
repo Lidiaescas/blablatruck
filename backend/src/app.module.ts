@@ -1,3 +1,7 @@
+//(El Jefe): Es el módulo principal que reúne a todos los departamentos del proyecto 
+//(PrismaModule, UsersModule, y cuando los cre, también TripsModule y PackagesModule). 
+//Si un módulo no está apuntado aquí, para el servidor no existe.
+
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';

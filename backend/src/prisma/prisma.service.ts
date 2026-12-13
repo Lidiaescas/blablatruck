@@ -1,3 +1,6 @@
+//Es el archivo que abre la conexión con mi PostgreSQL 18 (this.$connect()) en cuanto arranco el servidor,
+//para que cualquier Service (como users.service.ts) pueda hacer consultas a las tablas.
+
 // Importamos Injectable (para poder usar esta clase en otros archivos)
 // y OnModuleInit (para ejecutar algo automáticamente nada más arrancar el servidor)
 import { Injectable, OnModuleInit } from '@nestjs/common';
