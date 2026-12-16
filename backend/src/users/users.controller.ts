@@ -14,6 +14,7 @@
 //Importamos las etiquetas (decoradores) para leer rutas y datos de las peticiones HTTP
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { UsersService } from './users.service';
+import {CreateUserDto} from './dto/create-user.dto';
 
 //@Controller('users') significa que TODAS las rutas de este archivo
 //empiezan por: http://localhost:3000/users
@@ -44,7 +45,9 @@ export class UsersController {
   //Se activa cuando alguien envía un formulario para registrar un usuario nuevo
   @Post()
   //@Body() abre el "paquete" (JSON) que envía el cliente y lo guarda en la variable "data"
-  create(@Body() data: any) {
+  //Ahora @Body() obliga a que los datos cumplan las reglas de CreateUserDto
+  //create(@Body() data: any)
+  create(@Body() data: CreateUserDto) {
     //Le entrega los datos del nuevo usuario al cocinero para que lo guarde en PostgreSQL
     return this.usersService.create(data);
   }

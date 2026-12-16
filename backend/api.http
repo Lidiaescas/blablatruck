@@ -1,0 +1,22 @@
+#Fichero creado al instalar la extensión REST Client en Visual Studio Code
+#REST Client sirve para hacer peticiones HTTP desde Visual Studio Code y ver la respuesta en el mismo editor.
+#Cada botón hace una acción totalmente distinta porque ejecuta solo la orden que tiene justo debajo:
+#Si le doy al 1.º Send Request (el que está encima de GET):
+#NO crea ningún usuario. Solo lee la base de datos y te muestra la lista de todos los usuarios que ya existen.
+#Si le doy al 2.º Send Request (el que está encima de POST):
+#coge el bloque { "firstName": "Jaime"... } de abajo y guarda un usuario nuevo en PostgreSQL.
+
+
+###1. Ver todos los usuarios
+GET http://localhost:3000/users
+###2. Crear un usuario nuevo 
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "firstName": "Jaime",
+  "lastName": "López",
+  "email": "jaime@gmail.com",
+  "password": "123456",
+  "phone": "611223344"
+}

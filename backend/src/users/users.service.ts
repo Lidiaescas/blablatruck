@@ -8,6 +8,7 @@
 
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateUserDto } from './dto/create-user.dto';
 
 //@Injectable() marca esta clase como un "Cocinero" (Service) que puede usarse en el Controller
 @Injectable()
@@ -28,7 +29,8 @@ export class UsersService {
   }
 
   //3. Crear un usuario nuevo: equivale a "INSERT INTO User (...) VALUES (...)"
-  create(data: any) {
+  //create(data: any) {
+  create(data: CreateUserDto) {
     return this.prisma.user.create({ data }); // Guarda en la tabla los datos (nombre, email, etc.) que nos han enviado
   }
 }
