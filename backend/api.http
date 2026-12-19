@@ -14,9 +14,9 @@ POST http://localhost:3000/users
 Content-Type: application/json
 
 {
-  "firstName": "Jaime",
-  "lastName": "López",
-  "email": "jaime@gmail.com",
-  "password": "123456",
-  "phone": "611223344"
+  "firstName": "Juan Carlos",
+  "lastName": "Manteca",
+  "email": "jc@gmail.com",
+  "password": "juancarlos123",
+  "phone": "611223355"
 }
