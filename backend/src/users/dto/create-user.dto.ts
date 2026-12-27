@@ -4,7 +4,7 @@
 // un error al cliente y no deja pasar a nadie.
 
 // Importamos las reglas de validación (etiquetas) desde la librería class-validator
-import {IsEmail, IsNotEmpty, IsString, MinLength} from "class-validator";
+import { IsEmail, IsNotEmpty, IsString, MinLength } from "class-validator";
 
 // Creamos la clase CreateUserDto: define EXACTAMENTE qué datos permitimos al registrarse.
 // Aquí se ve el TypeScript de verdad: cada campo dice que debe ser ": string" (texto).

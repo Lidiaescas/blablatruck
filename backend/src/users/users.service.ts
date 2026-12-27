@@ -19,7 +19,7 @@ export class UsersService {
 
   //INYECCIÓN DE DEPENDENCIAS: En el constructor le pedimos a NestJS que nos traiga
   //el enchufe de la base de datos (this.prisma) ya listo para usar
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   //1. Buscar TODOS los usuarios(ocultando siempre la contraseña con omit): equivale a hacer "SELECT * FROM User" en SQL
   findAll() {
@@ -30,7 +30,8 @@ export class UsersService {
 
   //2. Buscar UN SOLO usuario por su ID (ocultando también su contraseña): equivale a "SELECT * FROM User WHERE id = ..."
   findOne(id: string) {
-    return this.prisma.user.findUnique({ where: { id }, // Busca la fila donde la columna "id" coincida con el id recibido
+    return this.prisma.user.findUnique({
+      where: { id }, // Busca la fila donde la columna "id" coincida con el id recibido
       omit: { password: true },
     });
   }
@@ -45,15 +46,13 @@ export class UsersService {
 
     //Si ya existe, devolvemos un aviso claro en vez de aquel error 500
     if (existingUser) {
-      throw new ConflictException(
-        'Ya existe un usuario registrado con ese email',
-      );
+      throw new ConflictException('Ya existe un usuario registrado con ese email');
     }
 
     //Encriptamos la contraseña con 10 vueltas de seguridad (ej. "123456" -> "$2b$10$...")
     const hashedPassword = await bcrypt.hash(data.password, 10);
     //Guardamos el usuario en PostgreSQL (en la tabla User, los datos (nombre, email, etc.)) con la contraseña encriptada
-    return this.prisma.user.create({ 
+    return this.prisma.user.create({
       data: {
         ...data,  //Atajo (Spread Operator) que copia todos los campos que traía nuestra variable "data"
         password: hashedPassword  //Y sobrescribe solo "password" con la versión encriptada. Para machacar la contraseña original y guardar solo la encriptada
@@ -75,4 +74,4 @@ export class UsersService {
     });
   }
 }
-    
+

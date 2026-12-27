@@ -14,15 +14,16 @@
 //Importamos las etiquetas (decoradores) para leer rutas y datos de las peticiones HTTP
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { UsersService } from './users.service';
-import {CreateUserDto} from './dto/create-user.dto';
+import { CreateUserDto } from './dto/create-user.dto';
 
 //@Controller('users') significa que TODAS las rutas de este archivo
 //empiezan por: http://localhost:3000/users
 @Controller('users')
 export class UsersController {
-  
+
   //El camarero (Controller) pide en su constructor que le traigan al cocinero (UsersService)
-  constructor(private usersService: UsersService) {}
+  constructor(
+    private usersService: UsersService) { }
 
   //Ruta 1: GET http://localhost:3000/users
   //Se activa cuando alguien pide la lista completa de usuarios

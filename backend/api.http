@@ -20,3 +20,18 @@ Content-Type: application/json
   "password": "juancarlos123",
   "phone": "611223355"
 }
+
+### 3. Iniciar sesión (Login de Juan Carlos)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "jc@gmail.com",
+  "password": "juancarlos123"
+}
+
+### 4. Entrar a mi perfil privado (protegido por AuthGuard)
+GET http://localhost:3000/auth/profile
+//Aquí ponemos el token que se crea al iniciar sesión con la cuenta del usuario. 
+//Este token tiene una duración de 7 días.
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjMjM5NDEzNi0wZjYzLTRhZTktODY3OC02MmY3ZjJkYmU3OGMiLCJlbWFpbCI6ImpjQGdtYWlsLmNvbSIsImlhdCI6MTc5ODM3NTE4MSwiZXhwIjoxNzk4OTc5OTgxfQ.3vS9bmJJO_u42Xk-Lk0bCzr_GdcGZ-C-RRKtnxO70eg

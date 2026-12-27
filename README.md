@@ -28,6 +28,6 @@ De momento he diseñado tres tablas principales relacionadas entre sí en Postgr
 - [x] Diseño de las tablas (`User`, `Trip`, `Package`) y primera migración de base de datos
 - [x] Primeras rutas de la API para usuarios (`GET /users`, `GET /users/:id` y `POST /users`)
 - [x] Validar los datos de entrada (DTOs) y encriptar las contraseñas con `bcrypt`
-- [ ] Añadir inicio de sesión (Login con JWT)
+- [x] Añadir inicio de sesión (Login con JWT)
 - [ ] Crear las rutas para publicar y buscar viajes y paquetes
 - [ ] Empezar las pantallas de la app móvil con React Native y Expo
