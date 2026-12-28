@@ -35,3 +35,23 @@ GET http://localhost:3000/auth/profile
 //Aquí ponemos el token que se crea al iniciar sesión con la cuenta del usuario. 
 //Este token tiene una duración de 7 días.
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjMjM5NDEzNi0wZjYzLTRhZTktODY3OC02MmY3ZjJkYmU3OGMiLCJlbWFpbCI6ImpjQGdtYWlsLmNvbSIsImlhdCI6MTc5ODM3NTE4MSwiZXhwIjoxNzk4OTc5OTgxfQ.3vS9bmJJO_u42Xk-Lk0bCzr_GdcGZ-C-RRKtnxO70eg
+
+### 5. Publicar un viaje nuevo (como Juan Carlos)
+POST http://localhost:3000/trips
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjMjM5NDEzNi0wZjYzLTRhZTktODY3OC02MmY3ZjJkYmU3OGMiLCJlbWFpbCI6ImpjQGdtYWlsLmNvbSIsImlhdCI6MTc5ODM3NTE4MSwiZXhwIjoxNzk4OTc5OTgxfQ.3vS9bmJJO_u42Xk-Lk0bCzr_GdcGZ-C-RRKtnxO70eg
+Content-Type: application/json
+
+{
+  "originCity": "Tomelloso",
+  "destinationCity": "Albacete",
+  "departureDate": "2027-01-20T09:30:00.000Z",
+  "price": 10.5,
+  "maxPackageSize": "LARGE",
+  "notes": "Salgo desde la salida de Tomelloso, llevo el maletero vacío"
+}
+
+### 6. Ver todos los viajes (fíjate cómo sale también el nombre y rating del conductor)
+GET http://localhost:3000/trips
+
+### 7. Buscador: Filtrar viajes de Tomelloso a Albacete
+GET http://localhost:3000/trips?originCity=Tomelloso&destinationCity=Albacete
